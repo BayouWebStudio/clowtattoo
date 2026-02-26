@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solicite alterações no site Clow Tattoo - João Campbell">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <title>Solicitar Alterações | Clow Tattoo</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .changes-hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            position: relative;
+        }
+        
+        .changes-form-section {
+            padding: 80px 0;
+            background: var(--secondary-bg);
+        }
+        
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--primary-bg);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--secondary-bg);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, var(--accent-gold), var(--geometric-gold));
+            color: var(--primary-bg);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', monospace;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        
+        .form-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+        
+        .form-note {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--accent-gold);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .form-note p {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .form-note p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent-gold);
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: var(--geometric-gold);
+            transform: translateX(-5px);
+        }
+        
+        .priority-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .priority-option {
+            position: relative;
+        }
+        
+        .priority-radio {
+            display: none;
+        }
+        
+        .priority-label {
+            display: block;
+            padding: 12px 20px;
+            background: var(--secondary-bg);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .priority-radio:checked + .priority-label {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+        
+        @media (max-width: 768px) {
+            .form-container {
+                margin: 0 20px;
+                padding: 30px;
+            }
+            
+            .changes-hero {
+                height: 50vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Geometric Pattern Background -->
+    <div class="geometric-bg" id="geometric-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">CLOW TATTOO</a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html#home" class="nav-link">Início</a>
+                <a href="index.html#sobre" class="nav-link">Sobre</a>
+                <a href="index.html#estilos" class="nav-link">Estilos</a>
+                <a href="index.html#galeria" class="nav-link">Galeria</a>
+                <a href="index.html#contato" class="nav-link">Contato</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="changes-hero">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">Solicitar Alterações</h1>
+                <p class="section-subtitle">Ajude-nos a melhorar este website</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="changes-form-section">
+        <div class="container">
+            <div class="form-container">
+                <a href="index.html" class="back-link">
+                    <span>←</span>
+                    Voltar ao Site
+                </a>
+                
+                <div class="form-note">
+                    <p><strong>💡 Como funciona:</strong> Use este formulário para solicitar alterações no conteúdo, design ou funcionalidades do site. Nossa equipe analisará sua solicitação e entrará em contato.</p>
+                    <p><strong>⏱️ Tempo de resposta:</strong> Alterações urgentes em até 24h, demais em até 72h.</p>
+                </div>
+
+                <form action="https://formsubmit.co/bayouwebstudio@gmail.com" method="POST">
+                    <!-- FormSubmit Configuration -->
+                    <input type="hidden" name="_subject" value="Nova Solicitação de Alteração - Clow Tattoo">
+                    <input type="hidden" name="_template" value="box">
+                    <input type="hidden" name="_next" value="https://bayouwebstudio.github.io/clowtattoo/">
+                    <input type="hidden" name="_captcha" value="false">
+                    
+                    <div class="form-group">
+                        <label for="name" class="form-label">Seu Nome</label>
+                        <input type="text" id="name" name="name" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Seu Email</label>
+                        <input type="email" id="email" name="email" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">WhatsApp/Telefone (Opcional)</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="+55 21 99999-9999">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="change-type" class="form-label">Tipo de Alteração</label>
+                        <select id="change-type" name="change_type" class="form-select" required>
+                            <option value="">Selecione uma opção</option>
+                            <option value="conteudo">Conteúdo (textos, informações)</option>
+                            <option value="imagens">Imagens/Portfolio</option>
+                            <option value="design">Design/Visual</option>
+                            <option value="funcionalidade">Funcionalidade</option>
+                            <option value="contato">Informações de Contato</option>
+                            <option value="seo">SEO/Marketing</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Prioridade</label>
+                        <div class="priority-options">
+                            <div class="priority-option">
+                                <input type="radio" id="priority-low" name="priority" value="Baixa" class="priority-radio">
+                                <label for="priority-low" class="priority-label">Baixa</label>
+                            </div>
+                            <div class="priority-option">
+                                <input type="radio" id="priority-medium" name="priority" value="Média" class="priority-radio" checked>
+                                <label for="priority-medium" class="priority-label">Média</label>
+                            </div>
+                            <div class="priority-option">
+                                <input type="radio" id="priority-high" name="priority" value="Alta" class="priority-radio">
+                                <label for="priority-high" class="priority-label">Alta</label>
+                            </div>
+                            <div class="priority-option">
+                                <input type="radio" id="priority-urgent" name="priority" value="Urgente" class="priority-radio">
+                                <label for="priority-urgent" class="priority-label">Urgente</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="page-section" class="form-label">Página/Seção Específica</label>
+                        <input type="text" id="page-section" name="page_section" class="form-input" placeholder="Ex: Página inicial - Seção Galeria">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description" class="form-label">Descrição Detalhada</label>
+                        <textarea id="description" name="description" class="form-textarea" required 
+                                  placeholder="Descreva em detalhes a alteração desejada. Seja específico sobre o que deve ser mudado e como deve ficar."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="additional-info" class="form-label">Informações Adicionais (Opcional)</label>
+                        <textarea id="additional-info" name="additional_info" class="form-textarea" 
+                                  placeholder="Links de referência, arquivos necessários, prazo desejado, etc."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="form-submit">
+                        Enviar Solicitação
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>CLOW TATTOO</h3>
+                    <p>Geometrias além da ótica</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html#home">Início</a>
+                    <a href="index.html#sobre">Sobre</a>
+                    <a href="index.html#estilos">Estilos</a>
+                    <a href="index.html#galeria">Galeria</a>
+                    <a href="index.html#contato">Contato</a>
+                </div>
+                <div class="footer-social">
+                    <a href="https://instagram.com/clowtattoo" target="_blank" class="social-link">
+                        <span class="social-icon">📸</span>
+                    </a>
+                    <a href="https://tiktok.com/@clow_tattoo" target="_blank" class="social-link">
+                        <span class="social-icon">🎵</span>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Clow Tattoo. Todos os direitos reservados.</p>
+                <p class="footer-credit">Website by <a href="https://bayouwebstudios.com" target="_blank">Bayou Web Studios</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation functionality
+            const navToggle = document.getElementById('nav-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            
+            navToggle.addEventListener('click', function() {
+                navToggle.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+            
+            // Form enhancement
+            const form = document.querySelector('form');
+            const submitBtn = document.querySelector('.form-submit');
+            
+            form.addEventListener('submit', function() {
+                submitBtn.textContent = 'Enviando...';
+                submitBtn.disabled = true;
+            });
+            
+            // Geometric background mouse effect
+            const geometricBg = document.getElementById('geometric-bg');
+            document.addEventListener('mousemove', function(e) {
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+                
+                const translateX = mouseX * 20 - 10;
+                const translateY = mouseY * 20 - 10;
+                
+                geometricBg.style.transform = `translate(${translateX}px, ${translateY}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
